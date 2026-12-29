@@ -238,6 +238,108 @@
     </section>
 
     <!-- ================================================================
+         PUBLISHED PAPERS OVERTAKEN — DETERMINISTIC AUDIT WALL
+         ================================================================ -->
+    <section class="wrap band" id="papers-overtaken">
+      <div class="two-col two-col-end">
+        <div>
+          <span class="label">Published baselines overtaken</span>
+          <h2>Peer-reviewed results beaten in public</h2>
+        </div>
+        <p>Every row cites the exact published paper or canonical repository baseline, ClearSpring's verified improvement, and the independent public checker where anyone can audit the artifact.</p>
+      </div>
+
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Published Paper / Source</th>
+              <th>Problem</th>
+              <th>Published Baseline</th>
+              <th>ClearSpring Verified</th>
+              <th>Gain</th>
+              <th>Verifier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hi">IBM Quantum &amp; U. Sydney<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">arXiv:2610.11658 (Oct 2026)</span></td>
+              <td>Dead-qubit memory on <code>ibm_boston</code></td>
+              <td>5 faults (paper) / 6 (QArena)</td>
+              <td class="pale">7 faults (#1 Gold)</td>
+              <td>+40% vs paper</td>
+              <td><a href="https://qarena.ai/b/chipmem" target="_blank" rel="noopener">chipmem</a></td>
+            </tr>
+            <tr>
+              <td class="hi">SMU / Goldman Sachs Benchmark<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">arXiv:2611.04431 (Nov 2026)</span></td>
+              <td>3-asset 20-date worst-of autocallable</td>
+              <td>3,251,136 Toffoli-qubits</td>
+              <td class="pale">2,090,000 Toffoli-qubits</td>
+              <td>1.56× lower</td>
+              <td><a href="https://qarena.ai/b/finpayoff" target="_blank" rel="noopener">finpayoff</a></td>
+            </tr>
+            <tr>
+              <td class="hi">BEIT / PRX Quantum (2025)<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">arXiv:2501.06165</span></td>
+              <td>FeMoco Hamiltonian block-encoding</td>
+              <td>2,332,225 QPE walk cost</td>
+              <td class="pale">1,347,668 QPE walk cost</td>
+              <td>1.73× lower</td>
+              <td><a href="https://qarena.ai/b/chemfactor" target="_blank" rel="noopener">chemfactor</a></td>
+            </tr>
+            <tr>
+              <td class="hi">Alice &amp; Bob (Ruiz et al.)<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">arXiv:2401.09541</span></td>
+              <td>LDPC-cat code efficiency (60×8, d≥22)</td>
+              <td>5.128 k·d/n</td>
+              <td class="pale">6.788 k·d/n (#1 Gold)</td>
+              <td>1.32× higher</td>
+              <td><a href="https://qarena.ai/b/catldpc" target="_blank" rel="noopener">catldpc</a></td>
+            </tr>
+            <tr>
+              <td class="hi">Surface-Code ML Decoding<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">arXiv:2609.39556 (Sep 2026)</span></td>
+              <td>Exact ML decoding plan (d=5, SI1000)</td>
+              <td>2.50 × 10¹² mults</td>
+              <td class="pale">5.45 × 10¹¹ mults</td>
+              <td>4.58× lower</td>
+              <td><a href="https://qarena.ai/b/mldplan" target="_blank" rel="noopener">mldplan</a></td>
+            </tr>
+            <tr>
+              <td class="hi">Quantinuum Helios C4-Helix<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">arXiv:2609.03194 / 2611.23469</span></td>
+              <td>QCCD ion-transport schedule (6×6)</td>
+              <td>24,385 µs</td>
+              <td class="pale">19,450 µs (#1 Gold)</td>
+              <td>1.25× faster</td>
+              <td><a href="https://qarena.ai/b/qccd" target="_blank" rel="noopener">qccd</a></td>
+            </tr>
+            <tr>
+              <td class="hi">Khoruzhii, Gelß &amp; Pokutta<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">arXiv:2511.10786 + flip-cpd#1</span></td>
+              <td>Structured FMM <code>wt-666</code> &amp; first <code>n=7</code></td>
+              <td>77 (CUDA &#x211A;) / none at n=7</td>
+              <td class="pale">71 (&#x211A;) · ut-777=75 · uu-777=74</td>
+              <td>-6 mults / first n=7</td>
+              <td><a href="https://github.com/clearspring3/axiom-forge" target="_blank" rel="noopener">96K Fraction eqs</a></td>
+            </tr>
+            <tr>
+              <td class="hi">NIST Circuit Complexity<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">usnistgov/Circuits (Dec 2026)</span></td>
+              <td>AES S-Box &amp; InvS-Box 4D Pareto</td>
+              <td>a28/g131/gd31 · inv a35/g151/gd22</td>
+              <td class="pale">11 live Pareto records (0-NOT)</td>
+              <td>Dominates 14+ circuits</td>
+              <td><a href="https://github.com/clearspring3/axiom-forge/tree/main/records/nist_aes" target="_blank" rel="noopener">Z3 UNSAT + %NCFF</a></td>
+            </tr>
+            <tr>
+              <td class="hi">Cariow &amp; Cariowa (IPL 2013)<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">Information Processing Letters</span></td>
+              <td>16D Cayley–Dickson Sedenion multiply</td>
+              <td>122 mults (120 rationalized)</td>
+              <td class="pale">113 mults (pure {-1, 0, +1})</td>
+              <td>-9 mults · 1.71× FP64</td>
+              <td><a href="https://github.com/clearspring3/axiom-forge" target="_blank" rel="noopener">Z3 Int UNSAT</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================
          SELECTED THEOREMS — MINIMALIST EXPANDABLE PROOF ACCORDION
          ================================================================ -->
     <section class="wrap band">
