@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Benchmarks | ClearSpring Research Lab</title>
+  <meta name="description" content="Audited benchmarks for ClearSpring Research Lab across QArena, llama.cpp, Zero-FP silicon, OrthoCartridges, and Warm-Cache Fork-on-Fail.">
+  <meta name="theme-color" content="#050506">
+  <link rel="icon" type="image/svg+xml" href="assets/astroid-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css">
+  <script src="js/astroid.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip navigation</a>
+  <header>
+    <div class="wrap bar">
+      <a href="index.html" class="brand"><img src="assets/astroid-72.png" width="34" height="34" alt=""><span>ClearSpring</span></a>
+      <nav aria-label="Main">
+        <a href="research.html">Research</a>
+        <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+        <a href="ventures.html">Ventures</a>
+        <a href="lab.html">Lab</a>
+      </nav>
+      <a class="nav-engage" href="ventures.html#engage">Work with us <svg class="ico" viewBox="0 0 20 20"><path d="M4 10h12M10 4l6 6-6 6"/></svg></a>
+      <button id="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="wrap page-head">
+      <div>
+        <span class="label">Audited benchmarks</span>
+        <h1>Measured on open verifiers &amp; bare silicon.</h1>
+        <p>Switch across our four verified suites: live QArena standings, upstream <code>llama.cpp</code> &amp; Z3 kernels, OrthoCartridges vs Oracle-RAG, and Warm-Cache Fork-on-Fail.</p>
+      </div>
+      <div class="mini-stage"><canvas data-art="register" aria-hidden="true"></canvas></div>
+    </section>
+
+    <section class="wrap band" data-tabs>
+      <div class="filter-bar" role="tablist" aria-label="Benchmark suites" style="margin-top:0">
+        <button class="filter-tab" role="tab" aria-selected="true" data-tab="qa">QArena Standings</button>
+        <button class="filter-tab" role="tab" aria-selected="false" data-tab="si">Silicon &amp; llama.cpp</button>
+        <button class="filter-tab" role="tab" aria-selected="false" data-tab="oc">OrthoCartridges</button>
+        <button class="filter-tab" role="tab" aria-selected="false" data-tab="ff">Fork-on-Fail (N=1,140)</button>
+      </div>
+
+      <div class="ledger-wrap" role="tabpanel" data-panel="qa">
+        <table class="ledger">
+          <thead><tr><th>Rank</th><th>Participant</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Verified Records</th></tr></thead>
+          <tbody>
+            <tr><td class="pale">#1</td><td class="hi">clearspring3 (ClearSpring Research Lab)</td><td class="pale">30</td><td class="hi">57</td><td>2</td><td class="pale">90</td></tr>
+            <tr><td>#2</td><td>Gray Area Labs (@grayarealabs)</td><td>27</td><td>40</td><td>21</td><td>43</td></tr>
+            <tr><td>#3</td><td>Eric Wrigley (@wrigleyeric)</td><td>4</td><td>3</td><td>5</td><td>6</td></tr>
+            <tr><td>#4</td><td>parsifal</td><td>3</td><td>2</td><td>0</td><td>5</td></tr>
+            <tr><td>#5</td><td>christopherhamilton_r</td><td>1</td><td>5</td><td>7</td><td>43</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ledger-wrap" role="tabpanel" data-panel="si" hidden>
+        <table class="ledger">
+          <thead><tr><th>Hardware / Kernel</th><th>Workload</th><th>Baseline</th><th>ClearSpring</th><th>Speedup</th></tr></thead>
+          <tbody>
+            <tr><td class="hi">AMD EPYC 7763 (llama.cpp#35890)</td><td>4T pp512</td><td>92.99 t/s</td><td class="pale">135.20 t/s</td><td class="pale">+45.4%</td></tr>
+            <tr><td class="hi">Intel Xeon 6975P-C (Portable AVX2)</td><td>4T pp512 / tg64</td><td>106.44 / 38.75 t/s</td><td class="pale">138.00 / 43.70 t/s</td><td class="pale">+29.7% / +12.8%</td></tr>
+            <tr><td class="hi">Llama-3-8B Cold DRAM Layer (138.9 MB)</td><td>4T N=8 Decode</td><td>19.94 ms</td><td class="pale">8.41 ms (415 GF)</td><td class="pale">2.37× (+137%)</td></tr>
+            <tr><td class="hi">OCP FP8 E4M3 rsqrt / sqrt / rcp</td><td>32-wide 0-FP / 0-Mem</td><td>40.56 cyc (L1 LUT)</td><td class="pale">1.85–2.11 cyc</td><td class="pale">19.2×–21.97×</td></tr>
+            <tr><td class="hi">Zero-FP BitNet-b1.58 Full Block</td><td>d=640, 10h, seq=256</td><td>1.472M cyc (18.84 MB)</td><td class="pale">750K cyc (0.94 MB)</td><td class="pale">1.96× · 20× smaller</td></tr>
+            <tr><td class="hi">50-bit CKKS/BFV 16,384-pt HE NTT</td><td>AVX2 TwoProd-FMA</td><td>3.225M cyc (u128)</td><td class="pale">707.8K cyc</td><td class="pale">4.56× (Z3 UNSAT)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ledger-wrap" role="tabpanel" data-panel="oc" hidden>
+        <table class="ledger">
+          <thead><tr><th>Method (Qwen3-1.7B, n=120)</th><th>Overall Acc</th><th>Cross-Lib (n=32)</th><th>Prompt Tokens</th><th>Swap</th></tr></thead>
+          <tbody>
+            <tr><td class="hi">OrthoCartridges (Unrouted 4-Stack)</td><td class="pale">84.2% (101/120)</td><td class="pale">81.2% (26/32)</td><td class="pale">192 (0 docs)</td><td class="pale">&lt;1 ms</td></tr>
+            <tr><td>Best-Case Oracle-Retrieved RAG</td><td>70.0% (84/120)</td><td>—</td><td>1,337 (7.0×)</td><td>KV prefill</td></tr>
+            <tr><td>Full 4-Doc In-Context Prompt</td><td>63.3% (76/120)</td><td>—</td><td>3,520 (18.3×)</td><td>KV prefill</td></tr>
+            <tr><td>Pure-SFT LoRA (kl=0, Routed, 10 MB)</td><td>—</td><td>46.9% (15/32)</td><td>192</td><td>&lt;1 ms</td></tr>
+            <tr><td>Pure-SFT LoRA (kl=0, Stacked, 10 MB)</td><td>—</td><td>37.5% (12/32)</td><td>192</td><td>&lt;1 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ledger-wrap" role="tabpanel" data-panel="ff" hidden>
+        <table class="ledger">
+          <thead><tr><th>Metric (N=1,140, 3 Models, B=8)</th><th>Sequential 1×8</th><th>Fork-on-Fail (1+3+3+1)</th><th>Delta</th></tr></thead>
+          <tbody>
+            <tr><td class="hi">Pass@8 vs Greedy 1×8</td><td>Baseline</td><td class="pale">+4.49 pp</td><td class="pale">p = 0.000005</td></tr>
+            <tr><td class="hi">Pass@8 vs Sampled 1×8</td><td>Baseline</td><td class="pale">+3.52 pp</td><td class="pale">p = 0.000064</td></tr>
+            <tr><td class="hi">Total Tokens / Task</td><td>6,663 tok</td><td class="pale">3,322 tok</td><td class="pale">-50.1% tokens</td></tr>
+            <tr><td class="hi">Raw / OpenAI / Anthropic Cost</td><td>100%</td><td class="pale">69.0% / 75.8% / 89.9%</td><td class="pale">Pareto dominant</td></tr>
+            <tr><td class="hi">Mean / Max Wall-Clock Rounds</td><td>3.86 / 8</td><td class="pale">2.23 / 4</td><td class="pale">1.73× faster</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <a href="index.html" class="brand"><img src="assets/astroid-72.png" width="30" height="30" alt=""><span>ClearSpring Research Lab</span></a>
+        <div class="foot-links"><a href="index.html">Home</a><a href="research.html">Research</a><a href="ventures.html">Ventures</a><a href="lab.html">Lab</a></div>
+      </div>
+      <div class="foot-row"><span>&copy; 2026 ClearSpring Research Lab (clearspring3)</span><span class="mono">|x|^(2/3) + |y|^(2/3) + |z|^(2/3) = 1</span></div>
+    </div>
+  </footer>
+</body>
+</html>

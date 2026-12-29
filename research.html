@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Research | ClearSpring Research Lab</title>
+  <meta name="description" content="Complete filterable research ledger for ClearSpring Research Lab: 90 QArena records, 8 Structured FMM records, 11 NIST AES S-Box records, and LLM papers.">
+  <meta name="theme-color" content="#050506">
+  <link rel="icon" type="image/svg+xml" href="assets/astroid-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css">
+  <script src="js/astroid.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip navigation</a>
+  <header>
+    <div class="wrap bar">
+      <a href="index.html" class="brand"><img src="assets/astroid-72.png" width="34" height="34" alt=""><span>ClearSpring</span></a>
+      <nav aria-label="Main">
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="ventures.html">Ventures</a>
+        <a href="lab.html">Lab</a>
+      </nav>
+      <a class="nav-engage" href="ventures.html#engage">Work with us <svg class="ico" viewBox="0 0 20 20"><path d="M4 10h12M10 4l6 6-6 6"/></svg></a>
+      <button id="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="wrap page-head">
+      <div>
+        <span class="label">Research ledger</span>
+        <h1>Proof over prose.</h1>
+        <p>Every ClearSpring result ships with its circuit file, exact rational decomposition, Z3 <code>UNSAT</code> specification proof, compiled-binary check, or preregistered evaluation log.</p>
+      </div>
+      <div class="mini-stage"><canvas data-art="tensor" aria-hidden="true"></canvas></div>
+    </section>
+
+    <section class="wrap band" data-filter-group>
+      <span class="label">Master index</span>
+      <h2>Verified breakthroughs across four arenas</h2>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter research">
+        <button class="filter-tab" role="tab" aria-selected="true" data-filter="all">All records</button>
+        <button class="filter-tab" role="tab" aria-selected="false" data-filter="quantum">Quantum / QArena</button>
+        <button class="filter-tab" role="tab" aria-selected="false" data-filter="algebra">Algebra &amp; FMM</button>
+        <button class="filter-tab" role="tab" aria-selected="false" data-filter="crypto">Crypto &amp; ZK</button>
+        <button class="filter-tab" role="tab" aria-selected="false" data-filter="llm">LLM &amp; Silicon</button>
+      </div>
+
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr><th>Arena</th><th>Problem / Artifact</th><th>ClearSpring Record</th><th>Delta vs SOTA</th><th>Verifier</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="quantum"><td class="pale">QArena #1</td><td class="hi">Global Participant Standings</td><td class="pale">30G · 57S · 2B (90 rec)</td><td>Solo #1 of 36 ranked</td><td><a href="https://qarena.ai/u/clearspring3" target="_blank" rel="noopener">qarena.ai/u/clearspring3</a></td></tr>
+            <tr data-cat="quantum"><td class="pale">Quantum / OPI</td><td class="hi">Polynomial Intersection GF(2¹²), n=70</td><td class="pale">2,262 satisfied</td><td>+20 satisfied (from scratch)</td><td><a href="https://qarena.ai/b/opi/s/110" target="_blank" rel="noopener">opi#110</a></td></tr>
+            <tr data-cat="quantum"><td class="pale">Quantum / QEC</td><td class="hi">Exact ML Decoding Plan (Surface d=5)</td><td class="pale">1.43885T mults</td><td>-26.14B mults (-1.78%)</td><td><a href="https://qarena.ai/b/mldplan/s/35" target="_blank" rel="noopener">mldplan#35</a></td></tr>
+            <tr data-cat="quantum"><td class="pale">Quantum / Fin</td><td class="hi">GS 3-Asset 20-Date Autocallable</td><td class="pale">2,118,500 tq</td><td>#1 Featured Gold</td><td><a href="https://qarena.ai/b/finpayoff/s/51" target="_blank" rel="noopener">finpayoff#51</a></td></tr>
+            <tr data-cat="quantum"><td class="pale">Quantum / Chem</td><td class="hi">FeMoco (54e, 54o) &amp; [2Fe-2S]</td><td class="pale">2× #1 Gold</td><td>Certified block-encoding</td><td><a href="https://qarena.ai/u/clearspring3" target="_blank" rel="noopener">chemfactor</a></td></tr>
+            <tr data-cat="quantum"><td class="pale">Quantum / Add</td><td class="hi">constadd/add20-d6b5b-a1 (20b, 1 anc)</td><td class="pale">170 CCX</td><td>-22 CCX (-11.5%)</td><td>All 2²⁰ states + MX</td></tr>
+            <tr data-cat="algebra"><td class="pale">Algebra / FMM</td><td class="hi">wt-666 (6×6 skew+diag × T → sym)</td><td class="pale">Rank 71 over &#x211A;</td><td>-6 vs Nov 2026 CUDA SOTA</td><td>9,261 Fraction eqs</td></tr>
+            <tr data-cat="algebra"><td class="pale">Algebra / FMM</td><td class="hi">ut-777 &amp; uu-777 (First n=7 FMM)</td><td class="pale">Rank 75 &amp; 74 (pure &#x2124;)</td><td>First published n=7 ({-1,0,+1})</td><td>43,904 Fraction eqs</td></tr>
+            <tr data-cat="algebra"><td class="pale">Algebra / 16D</td><td class="hi">16D Sedenion Multiplication</td><td class="pale">Rank 113 ({-1, 0, +1})</td><td>-9 vs Cariow · 1.71× FP64</td><td>Z3 Int UNSAT + 4,096</td></tr>
+            <tr data-cat="crypto" id="crypto"><td class="pale">NIST AES</td><td class="hi">11 S-Box &amp; InvS-Box 4D Pareto</td><td class="pale">a28/g131/gd30 · inv 150/22</td><td>Dominates 14+ NIST circuits</td><td>Z3 BitVec(8) + %NCFF</td></tr>
+            <tr data-cat="crypto"><td class="pale">ZK / STARK</td><td class="hi">Plonky3 AVX2 Goldilocks reduce128</td><td class="pale">1.35× canon · 0.863ms NTT</td><td>Upstream Rust PR #2618</td><td><a href="https://github.com/Plonky3/Plonky3/pull/2618" target="_blank" rel="noopener">Plonky3#2618</a></td></tr>
+            <tr data-cat="crypto"><td class="pale">HE / CKKS</td><td class="hi">4-Wide AVX2 TwoProd-FMA 50-bit NTT</td><td class="pale">1.29 cyc/el · 708K cyc 16K</td><td>4.56×–5.79× vs u128</td><td>Z3 UNSAT (ALL q&lt;2⁵⁰)</td></tr>
+            <tr data-cat="crypto"><td class="pale">PQC &amp; ECC</td><td class="hi">SW-IFMA Curve25519 / secp256k1 / Poly1305</td><td class="pale">0.516 cpb · 19.9c sq25519</td><td>1.23× OpenSSL · 2.20× u128</td><td>Z3 UNSAT + RFC 7748/8439</td></tr>
+            <tr data-cat="llm"><td class="pale">Zero-RAG</td><td class="hi">OrthoCartridges (10 MB BF16)</td><td class="pale">84.2% (101/120) · 0 docs</td><td>+14.2 pts vs Oracle-RAG</td><td><a href="https://github.com/clearspring3/orthocartridges" target="_blank" rel="noopener">Paper + Colab</a></td></tr>
+            <tr data-cat="llm"><td class="pale">Agents</td><td class="hi">Warm-Cache Fork-on-Fail (1+3+3+1)</td><td class="pale">+4.49 pp · -50.1% tok</td><td>-31% raw / -10.1% cached</td><td><a href="https://github.com/clearspring3/fork-on-fail" target="_blank" rel="noopener">N=1,140 (p=5e-6)</a></td></tr>
+            <tr data-cat="llm"><td class="pale">Scaling</td><td class="hi">Beyond the Quadratic Wall</td><td class="pale">91.0% pooled · 100% IC-MDL</td><td>Falsifies QR-orthog (+6.6pp)</td><td><a href="https://github.com/clearspring3/beyond-quadratic-wall" target="_blank" rel="noopener">12 Worlds + Logs</a></td></tr>
+            <tr data-cat="llm"><td class="pale">Inference</td><td class="hi">llama.cpp AVX2 K-Quant AX8 Repack</td><td class="pale">135.2 t/s EPYC · 67.2 Ryzen</td><td>+45.4% EPYC · +29.7% Xeon</td><td><a href="https://github.com/ggml-org/llama.cpp/pull/35890" target="_blank" rel="noopener">llama.cpp#35890</a></td></tr>
+            <tr data-cat="llm"><td class="pale">Zero-FP</td><td class="hi">100% Zero-FP BitNet &amp; 0x70 FP8</td><td class="pale">0 FP ops · 21.97× FP8</td><td>1.96× E2E · 20× smaller</td><td>Exhaustive 65,536 + Z3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <a href="index.html" class="brand"><img src="assets/astroid-72.png" width="30" height="30" alt=""><span>ClearSpring Research Lab</span></a>
+        <div class="foot-links"><a href="index.html">Home</a><a href="benchmarks.html">Benchmarks</a><a href="ventures.html">Ventures</a><a href="lab.html">Lab</a></div>
+      </div>
+      <div class="foot-row"><span>&copy; 2026 ClearSpring Research Lab (clearspring3)</span><span class="mono">|x|^(2/3) + |y|^(2/3) + |z|^(2/3) = 1</span></div>
+    </div>
+  </footer>
+</body>
+</html>

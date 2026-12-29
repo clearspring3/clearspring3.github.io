@@ -1,0 +1,541 @@
+/* ==========================================================================
+   ClearSpring Research Lab — V3 Monolithic Editorial Design System
+   Pure Matte Obsidian (#050506) · Alabaster (#f5f4f0) · Palladium (#d6c7ae)
+   Zero SaaS cards · Zero background grids · Zero neon pills
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #050506;
+  --fg: #f5f4f0;
+  --text: #a5a49f;
+  --muted: #6f6e6a;
+  --line: #1e1e1e;
+  --line-hi: #3a3936;
+  --palladium: #d6c7ae;
+  --gap: clamp(24px, 6.5vw, 112px);
+  --max: 1380px;
+  --head: 66px;
+  --space: clamp(80px, 9vw, 140px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+@font-face {
+  font-family: "Instrument Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 102.8%;
+  ascent-override: 94.36%;
+  descent-override: 24.32%;
+  line-gap-override: 0%;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  background: var(--bg);
+  scroll-padding-top: calc(var(--head) + 24px);
+}
+html.menu-open { overflow: hidden; }
+body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.55 "Instrument Sans", "Instrument Fallback", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: rgba(214, 199, 174, .25); color: #fff; }
+:focus-visible { outline: 1.5px solid var(--palladium); outline-offset: 4px; }
+
+a, button, input, select, textarea, summary {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  transition: color .16s, background-color .16s, border-color .16s, opacity .16s, transform .18s var(--ease);
+}
+button { background: none; border: none; padding: 0; cursor: pointer; }
+svg.ico {
+  width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.5;
+  fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+}
+
+.wrap { width: min(calc(100% - 2 * var(--gap)), var(--max)); margin-inline: auto; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+.skip {
+  position: fixed; left: 12px; top: -70px; z-index: 50;
+  padding: 10px 14px; background: var(--fg); color: var(--bg); font-weight: 500;
+}
+.skip:focus { top: 10px; }
+
+/* ---------------- Typography ---------------- */
+h1, h2, h3, .brand { font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(44px, 5.4vw, 84px); line-height: 1.03; letter-spacing: -.044em; }
+h2 { font-size: clamp(32px, 3.5vw, 54px); line-height: 1.08; letter-spacing: -.036em; }
+h3 { font-size: clamp(21px, 1.9vw, 28px); line-height: 1.22; letter-spacing: -.026em; }
+p { font-size: clamp(16.5px, 1.28vw, 19px); line-height: 1.58; color: var(--text); max-width: 50ch; text-wrap: pretty; }
+main p > a:not([class]) {
+  color: var(--fg);
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line-hi);
+}
+main p > a:not([class]):hover { color: var(--palladium); text-decoration-color: currentColor; }
+code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .88em;
+  color: var(--palladium);
+}
+
+.label {
+  display: block;
+  font: 400 12px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* ---------------- Actions & Minimal Controls ---------------- */
+.action {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; font-size: 16px; font-weight: 500; color: var(--fg);
+}
+.action.pale { color: var(--palladium); }
+.action svg { transition: transform .18s var(--ease); }
+@media (hover: hover) {
+  .action:hover { color: var(--palladium); }
+  .action.pale:hover { color: var(--fg); }
+  .action:hover svg { transform: translateX(4px); }
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 22px;
+  border: 1px solid var(--line-hi); border-radius: 4px;
+  font-size: 15px; font-weight: 500; color: var(--fg); white-space: nowrap;
+}
+.btn.solid { background: var(--fg); color: var(--bg); border-color: transparent; }
+@media (hover: hover) {
+  .btn:hover { border-color: var(--fg); }
+  .btn.solid:hover { background: var(--palladium); }
+}
+
+.quiet {
+  display: inline-flex; align-items: center; min-height: 40px;
+  font-size: 14.5px; color: var(--muted);
+  text-decoration: underline 1px; text-decoration-color: #2e2e2c; text-underline-offset: 5px;
+}
+@media (hover: hover) { .quiet:hover { color: var(--palladium); text-decoration-color: currentColor; } }
+
+/* ---------------- Minimal Hairline Header ---------------- */
+header {
+  position: fixed; inset: 0 0 auto; z-index: 30;
+  height: var(--head);
+  border-bottom: 1px solid transparent;
+  transition: transform .3s var(--ease), background-color .22s, border-color .22s;
+}
+html.head-solid header {
+  background: rgba(5, 5, 6, .84);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+html.head-hidden header { transform: translateY(-100%); }
+html.menu-open header { transform: none; background: var(--bg); border-bottom-color: var(--line); }
+
+.bar {
+  height: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 11px;
+  font-size: 19px; letter-spacing: -.03em; font-weight: 600; color: var(--fg); white-space: nowrap;
+}
+.brand img { width: 34px; height: 34px; display: block; filter: brightness(1.18); }
+
+nav {
+  display: flex; align-items: center; gap: 34px;
+  font-size: 14.5px; font-weight: 500; color: var(--text);
+}
+nav a { display: inline-flex; align-items: center; min-height: 44px; }
+nav a[aria-current="page"] { color: var(--fg); }
+@media (hover: hover) { nav a:hover { color: var(--palladium); } }
+.nav-engage {
+  font-size: 14.5px; font-weight: 500; color: var(--palladium);
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+}
+@media (hover: hover) { .nav-engage:hover { color: var(--fg); } }
+
+#menu-btn {
+  display: none; width: 42px; height: 42px; place-content: center; gap: 5px;
+}
+#menu-btn i { display: block; width: 20px; height: 1px; background: var(--fg); transition: transform .22s var(--ease); }
+header.open #menu-btn i:first-child { transform: translateY(3px) rotate(45deg); }
+header.open #menu-btn i:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+/* ==========================================================================
+   MONOLITHIC 2-STAGE SPATIAL SEQUENCE (Hero Astroid -> Interactive Frontiers)
+   ========================================================================== */
+.stage-wrap { position: relative; }
+.field-canvas {
+  --art: min(50vw, 780px);
+  --bleed: .36;
+  position: absolute;
+  left: calc(48% - var(--bleed) * var(--art));
+  top: 0;
+  height: 100%;
+  width: calc(var(--art) * (1 + 2 * var(--bleed)));
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Cover-Style Asymmetric Hero (Editorial title anchored cleanly lower-left) */
+.cover {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(640px, 100svh, 1020px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: calc(var(--head) + 60px);
+  padding-bottom: clamp(44px, 6vh, 76px);
+}
+.cover-copy { max-width: 54%; }
+.cover-copy h1 { margin-top: 10px; }
+.cover-copy p { margin-top: 24px; max-width: 44ch; color: #bdbcb7; font-size: clamp(17px, 1.35vw, 20px); }
+.cover-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px;
+  margin-top: 30px;
+}
+.cover-strip {
+  margin-top: clamp(44px, 6vh, 72px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.cover-stat span { display: block; font: 400 11.5px/1.3 "IBM Plex Mono", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.cover-stat b { display: block; margin-top: 6px; font: 400 15px/1.3 "IBM Plex Mono", monospace; color: var(--fg); }
+.cover-stat b.pale { color: var(--palladium); }
+
+/* Stage 2: Interactive 4-Frontier Editorial Index beside Morphing Point Cloud */
+.frontiers {
+  position: relative;
+  z-index: 1;
+  min-height: 92svh;
+  padding-block: var(--space);
+  display: grid;
+  grid-template-columns: 48% 46%;
+  column-gap: 6%;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.frontier-anchor { grid-column: 2; min-height: 440px; }
+.frontier-list { list-style: none; padding: 0; margin-top: 34px; border-bottom: 1px solid var(--line); }
+.frontier-item {
+  border-top: 1px solid var(--line);
+}
+.frontier-btn {
+  width: 100%;
+  text-align: left;
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+}
+.frontier-btn .num {
+  font: 400 13px/1.4 "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+.frontier-btn h3 {
+  font-size: clamp(20px, 1.8vw, 26px);
+  color: var(--text);
+  transition: color .18s;
+}
+.frontier-btn .detail {
+  grid-column: 2;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .32s var(--ease), opacity .26s, margin-top .26s;
+}
+.frontier-btn .detail p { font-size: 15.5px; max-width: 44ch; }
+.frontier-btn .detail .metric {
+  display: block;
+  margin-top: 10px;
+  font: 400 12.5px/1.4 "IBM Plex Mono", monospace;
+  color: var(--palladium);
+}
+.frontier-btn[aria-selected="true"] .num { color: var(--palladium); }
+.frontier-btn[aria-selected="true"] h3 { color: var(--fg); }
+.frontier-btn[aria-selected="true"] .detail {
+  max-height: 220px;
+  opacity: 1;
+  margin-top: 10px;
+}
+@media (hover: hover) {
+  .frontier-btn:hover h3 { color: var(--fg); }
+}
+
+/* ==========================================================================
+   PURE EDITORIAL LEDGER SECTIONS (Zero Cards · Pure Hairlines & Type)
+   ========================================================================== */
+.band {
+  padding-block: var(--space);
+  border-top: 1px solid var(--line);
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 7%;
+  align-items: start;
+}
+.two-col-end { align-items: end; }
+
+/* Stark 4-Column Proof Strip */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.proof-cell {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.proof-cell.lead { border-top-color: var(--palladium); }
+.proof-cell .k { font: 400 12px/1.4 "IBM Plex Mono", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.proof-cell .v {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(48px, 5.2vw, 80px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .94;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.proof-cell.lead .v { color: var(--palladium); }
+.proof-cell p { margin-top: 14px; font-size: 15px; line-height: 1.5; }
+.proof-cell .quiet { margin-top: 10px; font-size: 13.5px; }
+
+/* Editorial Comparison Ledger (Tables — no boxes, pure hairlines) */
+.ledger-wrap { margin-top: 40px; overflow-x: auto; }
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+}
+table.ledger th {
+  padding: 14px 14px 14px 0;
+  font: 400 12px/1.4 "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-hi);
+  white-space: nowrap;
+}
+table.ledger td {
+  padding: 18px 14px 18px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  vertical-align: top;
+}
+table.ledger td.hi { color: var(--fg); font-weight: 500; }
+table.ledger td.pale { color: var(--palladium); font-family: "IBM Plex Mono", monospace; }
+table.ledger a { color: var(--fg); text-decoration: underline 1px; text-decoration-color: var(--line-hi); text-underline-offset: 4px; }
+table.ledger a:hover { color: var(--palladium); text-decoration-color: currentColor; }
+
+/* Minimalist Expandable Theorem Accordion (Pure Hairlines, Zero Chrome) */
+.theorems { margin-top: 44px; border-bottom: 1px solid var(--line); }
+.theorems details { border-top: 1px solid var(--line); }
+.theorems summary {
+  list-style: none;
+  padding: 26px 0;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto 28px;
+  align-items: baseline;
+  gap: 20px;
+  cursor: pointer;
+}
+.theorems summary::-webkit-details-marker { display: none; }
+.theorems summary .t-id { font: 400 12.5px/1.4 "IBM Plex Mono", monospace; color: var(--muted); }
+.theorems summary .t-title { font-size: clamp(19px, 1.8vw, 25px); font-weight: 500; color: var(--fg); letter-spacing: -.022em; }
+.theorems summary .t-delta { font: 400 13px/1.4 "IBM Plex Mono", monospace; color: var(--palladium); text-align: right; }
+.theorems summary .plus { font: 400 20px/1 "IBM Plex Mono", monospace; color: var(--muted); text-align: right; transition: transform .2s; }
+.theorems details[open] summary .plus { transform: rotate(45deg); color: var(--palladium); }
+.theorems .t-body {
+  padding: 0 0 30px 100px;
+  display: grid;
+  gap: 16px;
+  max-width: 820px;
+}
+.t-eq {
+  padding: 14px 18px;
+  border-left: 1.5px solid var(--palladium);
+  font: 400 13.5px/1.65 "IBM Plex Mono", monospace;
+  color: var(--fg);
+  background: #0b0b0c;
+  overflow-x: auto;
+}
+.t-cmd {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  font: 400 12.5px/1.4 "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+.t-cmd button {
+  font-size: 12px; color: var(--palladium);
+  text-decoration: underline 1px; text-underline-offset: 4px;
+}
+
+/* Commercial Practice — Architectural Two-Column Hairline Index (Zero Cards!) */
+.practice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(36px, 6vw, 96px);
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.practice-item {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+}
+.practice-item .rn { font: 400 13px/1.5 "IBM Plex Mono", monospace; color: var(--palladium); }
+.practice-item h3 { font-size: clamp(20px, 1.7vw, 24px); color: var(--fg); }
+.practice-item p { margin-top: 10px; font-size: 15.5px; }
+.practice-item .proof-note {
+  display: block; margin-top: 14px;
+  font: 400 12.5px/1.4 "IBM Plex Mono", monospace; color: var(--muted);
+}
+
+/* Publications Shelf */
+.shelf { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
+.shelf a {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.shelf .kind { font: 400 12.5px/1.5 "IBM Plex Mono", monospace; color: var(--muted); }
+.shelf .title { font-size: clamp(18px, 1.65vw, 23px); letter-spacing: -.02em; color: var(--fg); }
+.shelf .sub { display: block; margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+@media (hover: hover) {
+  .shelf a:hover .title { color: var(--palladium); }
+  .shelf a:hover svg { transform: translateX(4px); color: var(--palladium); }
+}
+
+/* Statement & Closing CTA */
+.statement {
+  font-size: clamp(26px, 3.2vw, 48px);
+  line-height: 1.18;
+  letter-spacing: -.036em;
+  color: var(--fg);
+  max-width: 32ch;
+}
+.closing h2 {
+  font-size: clamp(40px, 6vw, 94px);
+  line-height: 1.01;
+  letter-spacing: -.045em;
+  max-width: 17ch;
+}
+
+/* Interior Page Hero & Filter Tabs */
+.page-head {
+  padding-top: calc(var(--head) + clamp(68px, 8vw, 118px));
+  padding-bottom: clamp(56px, 6vw, 88px);
+  display: grid;
+  grid-template-columns: 58% 36%;
+  gap: 6%;
+  align-items: center;
+}
+.page-head p { margin-top: 22px; font-size: clamp(18px, 1.5vw, 22px); color: #bdbcb7; }
+.mini-stage { aspect-ratio: 1; max-width: 380px; width: 100%; justify-self: end; }
+.mini-stage canvas { width: 100%; height: 100%; display: block; }
+
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 24px;
+  margin-top: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.filter-tab {
+  padding: 12px 0;
+  font-size: 14.5px; font-weight: 500; color: var(--muted);
+  border-bottom: 1.5px solid transparent;
+  margin-bottom: -1px;
+}
+.filter-tab:hover { color: var(--fg); }
+.filter-tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--palladium); }
+
+/* Minimal Intake Form */
+form.minimal-form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px;
+}
+form.minimal-form .full { grid-column: 1 / -1; }
+form.minimal-form label { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 8px; }
+form.minimal-form input, form.minimal-form select, form.minimal-form textarea {
+  width: 100%; min-height: 44px; padding: 10px 0;
+  background: transparent;
+  border: 0; border-bottom: 1px solid var(--line-hi);
+  color: var(--fg); font-size: 15.5px; border-radius: 0;
+}
+form.minimal-form select option { background: #0e0e0f; color: var(--fg); }
+form.minimal-form textarea { min-height: 110px; resize: vertical; }
+form.minimal-form :is(input, select, textarea):focus { border-bottom-color: var(--palladium); outline: none; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding-block: 36px 28px; }
+.foot-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  padding-block: 18px; font-size: 14px; color: var(--muted);
+}
+.foot-row + .foot-row { border-top: 1px solid var(--line); font-size: 13px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--text); }
+@media (hover: hover) { .foot-links a:hover { color: var(--palladium); } }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1040px) {
+  .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cover-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  :root { --head: 60px; --gap: clamp(20px, 5.5vw, 40px); --space: 64px; }
+  #menu-btn { display: grid; }
+  .nav-engage { display: none; }
+  nav {
+    display: none;
+    position: absolute; top: var(--head); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 14px var(--gap) 28px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  header.open nav { display: flex; }
+  nav a { border-bottom: 1px solid var(--line); font-size: 22px; min-height: 54px; }
+
+  .stage-wrap { display: grid; grid-template-columns: 100%; --mob: clamp(250px, 42svh, 420px); }
+  .stage-wrap::before { content: ""; grid-row: 1; height: var(--mob); margin-top: var(--head); }
+  .field-canvas {
+    grid-area: 1 / 1 / 3 / 2; position: sticky; top: var(--head); left: auto;
+    width: calc(100% + 2 * var(--gap)); height: var(--mob); margin-inline: calc(var(--gap) * -1);
+    background: linear-gradient(var(--bg) calc(100% - 28px), transparent);
+  }
+  .cover { grid-area: 2 / 1; min-height: 0; padding-top: 24px; }
+  .cover-copy { max-width: none; }
+  .frontiers { grid-area: 3 / 1; display: block; min-height: 0; }
+  .frontier-anchor { display: none; }
+  .two-col, .practice-grid, .page-head, form.minimal-form { grid-template-columns: 1fr; gap: 32px; }
+  .mini-stage { justify-self: start; max-width: 280px; }
+  .theorems summary { grid-template-columns: 56px minmax(0, 1fr) 24px; }
+  .theorems summary .t-delta { display: none; }
+  .theorems .t-body { padding-left: 0; }
+  .shelf a { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; }
+  .shelf .kind { grid-column: 1 / -1; }
+}
