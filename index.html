@@ -330,9 +330,17 @@
               <td class="hi">Cariow &amp; Cariowa (IPL 2013)<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">Information Processing Letters</span></td>
               <td>16D Cayley–Dickson Sedenion multiply</td>
               <td>122 mults (120 rationalized)</td>
-              <td class="pale">113 mults (pure {-1, 0, +1})</td>
-              <td>-9 mults · 1.71× FP64</td>
-              <td><a href="https://github.com/clearspring3/axiom-forge" target="_blank" rel="noopener">Z3 Int UNSAT</a></td>
+              <td class="pale">92 (&#x211D; __int128) · 108 (&#x2124;[1/2])</td>
+              <td>-30 mults · 2.78× vs 256</td>
+              <td><a href="https://doi.org/10.5281/zenodo.25754622" target="_blank" rel="noopener">DOI 25754622</a></td>
+            </tr>
+            <tr>
+              <td class="hi">IBM Quantum (Nature 2024)<span style="display:block;font-size:12.5px;color:var(--muted)" class="mono">Bravyi et al., Nature 627</span></td>
+              <td>Weight-6 CSS qLDPC (n=72, 90, 108, 126, 144)</td>
+              <td>[[72,12,6]] (6.00) · [[90,8,10]] (8.89)</td>
+              <td class="pale">[[72,8,8]] (7.11) · [[126,12,10]] (9.52) · 7 exact d=12</td>
+              <td>+18.5% at n=72 · 45,000× prover</td>
+              <td><a href="https://github.com/clearspring3/axiom-omega-proofs" target="_blank" rel="noopener">64 .smt2 + Exact C</a></td>
             </tr>
           </tbody>
         </table>
