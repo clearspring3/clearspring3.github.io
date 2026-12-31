@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ClearSpring Research Lab — V3 Monolithic Editorial Design System
+   ClearSpring Research — V3 Monolithic Editorial Design System
    Pure Matte Obsidian (#050506) · Alabaster (#f5f4f0) · Palladium (#d6c7ae)
    Zero SaaS cards · Zero background grids · Zero neon pills
    ========================================================================== */
@@ -160,11 +160,11 @@ nav {
 nav a { display: inline-flex; align-items: center; min-height: 44px; }
 nav a[aria-current="page"] { color: var(--fg); }
 @media (hover: hover) { nav a:hover { color: var(--palladium); } }
-.nav-engage {
+.nav-cta {
   font-size: 14.5px; font-weight: 500; color: var(--palladium);
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
 }
-@media (hover: hover) { .nav-engage:hover { color: var(--fg); } }
+@media (hover: hover) { .nav-cta:hover { color: var(--fg); } }
 
 #menu-btn {
   display: none; width: 42px; height: 42px; place-content: center; gap: 5px;
@@ -392,28 +392,6 @@ table.ledger a:hover { color: var(--palladium); text-decoration-color: currentCo
   text-decoration: underline 1px; text-underline-offset: 4px;
 }
 
-/* Commercial Practice — Architectural Two-Column Hairline Index (Zero Cards!) */
-.practice-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: clamp(36px, 6vw, 96px);
-  margin-top: clamp(44px, 5vw, 72px);
-}
-.practice-item {
-  border-top: 1px solid var(--line);
-  padding: 30px 0;
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 16px;
-}
-.practice-item .rn { font: 400 13px/1.5 "IBM Plex Mono", monospace; color: var(--palladium); }
-.practice-item h3 { font-size: clamp(20px, 1.7vw, 24px); color: var(--fg); }
-.practice-item p { margin-top: 10px; font-size: 15.5px; }
-.practice-item .proof-note {
-  display: block; margin-top: 14px;
-  font: 400 12.5px/1.4 "IBM Plex Mono", monospace; color: var(--muted);
-}
-
 /* Publications Shelf */
 .shelf { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
 .shelf a {
@@ -474,22 +452,6 @@ table.ledger a:hover { color: var(--palladium); text-decoration-color: currentCo
 .filter-tab:hover { color: var(--fg); }
 .filter-tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--palladium); }
 
-/* Minimal Intake Form */
-form.minimal-form {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px;
-}
-form.minimal-form .full { grid-column: 1 / -1; }
-form.minimal-form label { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 8px; }
-form.minimal-form input, form.minimal-form select, form.minimal-form textarea {
-  width: 100%; min-height: 44px; padding: 10px 0;
-  background: transparent;
-  border: 0; border-bottom: 1px solid var(--line-hi);
-  color: var(--fg); font-size: 15.5px; border-radius: 0;
-}
-form.minimal-form select option { background: #0e0e0f; color: var(--fg); }
-form.minimal-form textarea { min-height: 110px; resize: vertical; }
-form.minimal-form :is(input, select, textarea):focus { border-bottom-color: var(--palladium); outline: none; }
-
 /* Footer */
 footer { border-top: 1px solid var(--line); padding-block: 36px 28px; }
 .foot-row {
@@ -509,7 +471,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px 28px; }
 @media (max-width: 860px) {
   :root { --head: 60px; --gap: clamp(20px, 5.5vw, 40px); --space: 64px; }
   #menu-btn { display: grid; }
-  .nav-engage { display: none; }
+  .nav-cta { display: none; }
   nav {
     display: none;
     position: absolute; top: var(--head); left: 0; right: 0;
@@ -531,7 +493,7 @@ footer { border-top: 1px solid var(--line); padding-block: 36px 28px; }
   .cover-copy { max-width: none; }
   .frontiers { grid-area: 3 / 1; display: block; min-height: 0; }
   .frontier-anchor { display: none; }
-  .two-col, .practice-grid, .page-head, form.minimal-form { grid-template-columns: 1fr; gap: 32px; }
+  .two-col, .page-head { grid-template-columns: 1fr; gap: 32px; }
   .mini-stage { justify-self: start; max-width: 280px; }
   .theorems summary { grid-template-columns: 56px minmax(0, 1fr) 24px; }
   .theorems summary .t-delta { display: none; }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Benchmarks | ClearSpring Research Lab</title>
-  <meta name="description" content="Audited benchmarks for ClearSpring Research Lab across QArena, llama.cpp, Zero-FP silicon, OrthoCartridges, and Warm-Cache Fork-on-Fail.">
+  <title>Benchmarks | ClearSpring Research</title>
+  <meta name="description" content="Audited benchmarks for ClearSpring Research across QArena, llama.cpp, Zero-FP silicon, OrthoCartridges, and Warm-Cache Fork-on-Fail.">
   <meta name="theme-color" content="#050506">
   <link rel="icon" type="image/svg+xml" href="assets/astroid-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +21,9 @@
       <nav aria-label="Main">
         <a href="research.html">Research</a>
         <a href="benchmarks.html" aria-current="page">Benchmarks</a>
-        <a href="ventures.html">Ventures</a>
-        <a href="lab.html">Lab</a>
+        <a href="about.html">About</a>
       </nav>
-      <a class="nav-engage" href="ventures.html#engage">Work with us <svg class="ico" viewBox="0 0 20 20"><path d="M4 10h12M10 4l6 6-6 6"/></svg></a>
+      <a class="nav-cta" href="https://github.com/clearspring3" target="_blank" rel="noopener">GitHub <svg class="ico" viewBox="0 0 20 20"><path d="M4 10h12M10 4l6 6-6 6"/></svg></a>
       <button id="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
@@ -51,7 +50,7 @@
         <table class="ledger">
           <thead><tr><th>Rank</th><th>Participant</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Verified Records</th></tr></thead>
           <tbody>
-            <tr><td class="pale">#1</td><td class="hi">clearspring3 (ClearSpring Research Lab)</td><td class="pale">32</td><td class="hi">56</td><td>2</td><td class="pale">92</td></tr>
+            <tr><td class="pale">#1</td><td class="hi">clearspring3 (ClearSpring Research)</td><td class="pale">32</td><td class="hi">56</td><td>2</td><td class="pale">92</td></tr>
             <tr><td>#2</td><td>Gray Area Labs (@grayarealabs)</td><td>25</td><td>42</td><td>21</td><td>41</td></tr>
             <tr><td>#3</td><td>Eric Wrigley (@wrigleyeric)</td><td>4</td><td>3</td><td>5</td><td>5</td></tr>
             <tr><td>#4</td><td>parsifal</td><td>3</td><td>2</td><td>0</td><td>5</td></tr>
@@ -79,10 +78,10 @@
           <thead><tr><th>Method (Qwen3-1.7B, n=120)</th><th>Overall Acc</th><th>Cross-Lib (n=32)</th><th>Prompt Tokens</th><th>Swap</th></tr></thead>
           <tbody>
             <tr><td class="hi">OrthoCartridges (Unrouted 4-Stack)</td><td class="pale">84.2% (101/120)</td><td class="pale">81.2% (26/32)</td><td class="pale">192 (0 docs)</td><td class="pale">&lt;1 ms</td></tr>
-            <tr><td>Best-Case Oracle-Retrieved RAG</td><td>70.0% (84/120)</td><td>—</td><td>1,337 (7.0×)</td><td>KV prefill</td></tr>
-            <tr><td>Full 4-Doc In-Context Prompt</td><td>63.3% (76/120)</td><td>—</td><td>3,520 (18.3×)</td><td>KV prefill</td></tr>
-            <tr><td>Pure-SFT LoRA (kl=0, Routed, 10 MB)</td><td>—</td><td>46.9% (15/32)</td><td>192</td><td>&lt;1 ms</td></tr>
-            <tr><td>Pure-SFT LoRA (kl=0, Stacked, 10 MB)</td><td>—</td><td>37.5% (12/32)</td><td>192</td><td>&lt;1 ms</td></tr>
+            <tr><td>Best-Case Oracle-Retrieved RAG</td><td>70.0% (84/120)</td><td>n/a</td><td>1,337 (7.0×)</td><td>KV prefill</td></tr>
+            <tr><td>Full 4-Doc In-Context Prompt</td><td>63.3% (76/120)</td><td>n/a</td><td>3,520 (18.3×)</td><td>KV prefill</td></tr>
+            <tr><td>Pure-SFT LoRA (kl=0, Routed, 10 MB)</td><td>n/a</td><td>46.9% (15/32)</td><td>192</td><td>&lt;1 ms</td></tr>
+            <tr><td>Pure-SFT LoRA (kl=0, Stacked, 10 MB)</td><td>n/a</td><td>37.5% (12/32)</td><td>192</td><td>&lt;1 ms</td></tr>
           </tbody>
         </table>
       </div>
@@ -105,10 +104,10 @@
   <footer>
     <div class="wrap">
       <div class="foot-row">
-        <a href="index.html" class="brand"><img src="assets/astroid-72.png" width="30" height="30" alt=""><span>ClearSpring Research Lab</span></a>
-        <div class="foot-links"><a href="index.html">Home</a><a href="research.html">Research</a><a href="ventures.html">Ventures</a><a href="lab.html">Lab</a></div>
+        <a href="index.html" class="brand"><img src="assets/astroid-72.png" width="30" height="30" alt=""><span>ClearSpring Research</span></a>
+        <div class="foot-links"><a href="index.html">Home</a><a href="research.html">Research</a><a href="about.html">About</a><a href="https://github.com/clearspring3" target="_blank" rel="noopener">GitHub</a><a href="https://qarena.ai/u/clearspring3" target="_blank" rel="noopener">QArena</a></div>
       </div>
-      <div class="foot-row"><span>&copy; 2026 ClearSpring Research Lab (clearspring3)</span><span class="mono">|x|^(2/3) + |y|^(2/3) + |z|^(2/3) = 1</span></div>
+      <div class="foot-row"><span>ClearSpring Research · Open Science</span><span class="mono">|x|^(2/3) + |y|^(2/3) + |z|^(2/3) = 1</span></div>
     </div>
   </footer>
 </body>

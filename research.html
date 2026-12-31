@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Research | ClearSpring Research Lab</title>
-  <meta name="description" content="Complete filterable research ledger for ClearSpring Research Lab: 90 QArena records, 8 Structured FMM records, 11 NIST AES S-Box records, and LLM papers.">
+  <title>Research | ClearSpring Research</title>
+  <meta name="description" content="Complete filterable research ledger for ClearSpring Research: 92 QArena records, 8 Structured FMM records, 11 NIST AES S-Box records, and LLM papers.">
   <meta name="theme-color" content="#050506">
   <link rel="icon" type="image/svg+xml" href="assets/astroid-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +21,9 @@
       <nav aria-label="Main">
         <a href="research.html" aria-current="page">Research</a>
         <a href="benchmarks.html">Benchmarks</a>
-        <a href="ventures.html">Ventures</a>
-        <a href="lab.html">Lab</a>
+        <a href="about.html">About</a>
       </nav>
-      <a class="nav-engage" href="ventures.html#engage">Work with us <svg class="ico" viewBox="0 0 20 20"><path d="M4 10h12M10 4l6 6-6 6"/></svg></a>
+      <a class="nav-cta" href="https://github.com/clearspring3" target="_blank" rel="noopener">GitHub <svg class="ico" viewBox="0 0 20 20"><path d="M4 10h12M10 4l6 6-6 6"/></svg></a>
       <button id="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
@@ -33,7 +32,7 @@
     <section class="wrap page-head">
       <div>
         <span class="label">Research ledger</span>
-        <h1>Proof over prose.</h1>
+        <h1>Open records &amp; verifiers.</h1>
         <p>Every ClearSpring result ships with its circuit file, exact rational decomposition, Z3 <code>UNSAT</code> specification proof, compiled-binary check, or preregistered evaluation log.</p>
       </div>
       <div class="mini-stage"><canvas data-art="tensor" aria-hidden="true"></canvas></div>
@@ -41,7 +40,7 @@
 
     <section class="wrap band" data-filter-group>
       <span class="label">Master index</span>
-      <h2>Verified breakthroughs across four arenas</h2>
+      <h2>Verified results by domain</h2>
 
       <div class="filter-bar" role="tablist" aria-label="Filter research">
         <button class="filter-tab" role="tab" aria-selected="true" data-filter="all">All records</button>
@@ -54,11 +53,14 @@
       <div class="ledger-wrap">
         <table class="ledger">
           <thead>
-            <tr><th>Arena</th><th>Problem / Artifact</th><th>ClearSpring Record</th><th>Delta vs SOTA</th><th>Verifier</th></tr>
+            <tr><th>Domain</th><th>Problem / Artifact</th><th>ClearSpring Record</th><th>Delta vs SOTA</th><th>Verifier</th></tr>
           </thead>
           <tbody>
+            <tr data-cat="algebra"><td class="pale">Lean 4 / Math</td><td class="hi">MathOverflow 513363 (Conway Nim-Multiplication Table)</td><td class="pale">det(M&#x2084;&#x2080;&#x2080;&#x2087;) = 0 (minimal)</td><td>Disproves nonsingularity on [1162, 65538]</td><td><a href="https://github.com/clearspring3/nim-mul-singularity-lean4" target="_blank" rel="noopener">Lean 4 (0 sorry)</a></td></tr>
+            <tr data-cat="algebra"><td class="pale">Lean 4 / Math</td><td class="hi">MathOverflow 515124 (Alaoglu-Erdos Highly Abundant)</td><td class="pale">All 3 variants disproved</td><td>Counterexamples at n = 266847, 271998</td><td><a href="https://github.com/clearspring3/alaoglu-erdos-ha-lean4" target="_blank" rel="noopener">Lean 4 (0 sorry)</a></td></tr>
+            <tr data-cat="algebra"><td class="pale">Lean 4 / Comb</td><td class="hi">arXiv:2612.29990 Q7.1 (Cycle-Wilf Equivalence)</td><td class="pale">All k &ge; 6 (min k = 6)</td><td>General cycle-support-preserving involution</td><td><a href="https://github.com/clearspring3/cycle-wilf-lean4" target="_blank" rel="noopener">Lean 4 (0 sorry)</a></td></tr>
             <tr data-cat="algebra"><td class="pale">Physics / F&#x2084;</td><td class="hi">27D Albert J&#x2083;(&#x1D546;), Split-Albert J&#x2083;(&#x1D546;&#x209B;), 2-Qubit H&#x2084;(&#x2102;), H&#x2083;(&#x210D;)</td><td class="pale">R=141 (5.17&times;), 143 (5.10&times;), 53 (4.83&times;), 48 (4.69&times;)</td><td>Zero-float-trust __int128 Krawczyk</td><td><a href="https://doi.org/10.5281/zenodo.25754622" target="_blank" rel="noopener">DOI 25754622 (&kappa;&lt;0.02)</a></td></tr>
-            <tr data-cat="algebra"><td class="pale">Algebra / 16D</td><td class="hi">16D Sedenion &#x1D54A;, 32D Pathion &amp; 8D Octonion &#x1D546;</td><td class="pale">S&#x2081;&#x2086;=92 (&#x211D; __int128) / 108 (&#x2124;[1/2]), P&#x2083;&#x2082;&le;368, &#x1D546;=25</td><td>-30 vs Cariow (2013) &middot; Beats 4&times;R(&#x1D546;)=100!</td><td><a href="https://doi.org/10.5281/zenodo.25754622" target="_blank" rel="noopener">__int128 (&kappa;=9.40e-4)</a></td></tr>
+            <tr data-cat="algebra"><td class="pale">Algebra / 16D</td><td class="hi">16D Sedenion &#x1D54A;, 32D Pathion &amp; 8D Octonion &#x1D546;</td><td class="pale">S&#x2081;&#x2086;=92 (&#x211D; __int128) / 108 (&#x2124;[1/2]), P&#x2083;&#x2082;&le;368, &#x1D546;=25</td><td>-30 vs Cariow (2013) &middot; Beats 4&times;R(&#x1D546;)=100</td><td><a href="https://doi.org/10.5281/zenodo.25754622" target="_blank" rel="noopener">__int128 (&kappa;=9.40e-4)</a></td></tr>
             <tr data-cat="algebra"><td class="pale">Physics / GA</td><td class="hi">64D Twistor Cl(4,2), 32D Cl(3,2), CGA(4,1), Cl(3,1), Cl(1,3)</td><td class="pale">R=343 (11.9&times;), 98 (10.5&times;), 147, 49, 56</td><td>5.61&times; Cl(3,1) &middot; 4.07&times; CGA &middot; 17/17 AVX2</td><td><a href="https://doi.org/10.5281/zenodo.25754622" target="_blank" rel="noopener">416k+ eqs + 0.0 err</a></td></tr>
             <tr data-cat="algebra"><td class="pale">Algebra / Lie</td><td class="hi">14D Exceptional &#x1D524;&#x2082;, Split-Octonion &#x1D546;&#x209B;, &#x1D530;&#x1D52C;(5), &#x1D530;&#x1D529;(4)</td><td class="pale">&#x1D524;&#x2082;=72 (&#x211D; __int128) / 151 (&#x2124;), &#x1D546;&#x209B;=22, &#x1D530;&#x1D52C;(5)=30, &#x1D530;&#x1D529;(4)=73</td><td>2.33&times; &#x1D524;&#x2082; (&kappa;=7.26e-4) &middot; Exact-&#x211A;/&#x2124;</td><td><a href="https://github.com/clearspring3/axiom-omega-proofs" target="_blank" rel="noopener">__int128 + 416k coords</a></td></tr>
             <tr data-cat="algebra"><td class="pale">Algebra / FMM</td><td class="hi">All 8 flip-cpd#6 Structured FMM Records</td><td class="pale">sw-555 pure &#x2124; &middot; -33.7% NNZ</td><td>Primes 5, 17 eradicated (&#x2124;[1/2])</td><td><a href="https://github.com/khoruzhii/flip-cpd/issues/6#issuecomment-8185763781" target="_blank" rel="noopener">flip-cpd#6</a></td></tr>
@@ -88,10 +90,10 @@
   <footer>
     <div class="wrap">
       <div class="foot-row">
-        <a href="index.html" class="brand"><img src="assets/astroid-72.png" width="30" height="30" alt=""><span>ClearSpring Research Lab</span></a>
-        <div class="foot-links"><a href="index.html">Home</a><a href="benchmarks.html">Benchmarks</a><a href="ventures.html">Ventures</a><a href="lab.html">Lab</a></div>
+        <a href="index.html" class="brand"><img src="assets/astroid-72.png" width="30" height="30" alt=""><span>ClearSpring Research</span></a>
+        <div class="foot-links"><a href="index.html">Home</a><a href="benchmarks.html">Benchmarks</a><a href="about.html">About</a><a href="https://github.com/clearspring3" target="_blank" rel="noopener">GitHub</a><a href="https://qarena.ai/u/clearspring3" target="_blank" rel="noopener">QArena</a></div>
       </div>
-      <div class="foot-row"><span>&copy; 2026 ClearSpring Research Lab (clearspring3)</span><span class="mono">|x|^(2/3) + |y|^(2/3) + |z|^(2/3) = 1</span></div>
+      <div class="foot-row"><span>ClearSpring Research · Open Science</span><span class="mono">|x|^(2/3) + |y|^(2/3) + |z|^(2/3) = 1</span></div>
     </div>
   </footer>
 </body>

@@ -1,6 +1,6 @@
-# ClearSpring Research Lab (`clearspring3.github.io`)
+# ClearSpring Research (`clearspring3.github.io`)
 
-Official website for **ClearSpring Research Lab** — formal AI, bare-metal Z3 superoptimization, algebraic complexity, and quantum algorithm discovery.
+Official website for **ClearSpring Research** — formal AI, bare-metal Z3 superoptimization, algebraic complexity, and quantum algorithm discovery.
 
 - **Live site:** [https://clearspring3.github.io/](https://clearspring3.github.io/)
 - **QArena (#1 Worldwide):** [https://qarena.ai/u/clearspring3](https://qarena.ai/u/clearspring3)

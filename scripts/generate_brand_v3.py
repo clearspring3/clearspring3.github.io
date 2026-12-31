@@ -1,4 +1,4 @@
-"""Generate ClearSpring Research Lab V3 brand assets.
+"""Generate ClearSpring Research V3 brand assets.
 
 Exact 3D Hyperbolic Astroid (Octahedral Superquadric, p = 2/3):
   |x|^(2/3) + |y|^(2/3) + |z|^(2/3) = 1
@@ -221,16 +221,16 @@ def render_og_card(art_img):
         return ImageFont.load_default()
 
     draw = ImageDraw.Draw(card)
-    draw.text((84, 134), "CLEARSPRING RESEARCH LAB", fill=(214, 199, 174, 255), font=get_font(20, False))
-    draw.text((84, 180), "Formal intelligence &\nquantum discovery.", fill=(245, 244, 240, 255), font=get_font(62, True))
+    draw.text((84, 134), "CLEARSPRING RESEARCH", fill=(214, 199, 174, 255), font=get_font(20, False))
+    draw.text((84, 180), "Verified search\nfor tighter bounds.", fill=(245, 244, 240, 255), font=get_font(62, True))
     draw.text(
         (84, 354),
-        "Verified quantum circuits, bare-metal Z3 superoptimizers,\nand zero-RAG weight-space systems.",
+        "Programmatic search and formal verification across\nquantum circuits, algebra, silicon, and AI.",
         fill=(164, 163, 158, 255),
         font=get_font(24, False),
     )
     draw.line((84, 468, 595, 468), fill=(36, 36, 36, 255), width=1)
-    draw.text((84, 492), "QArena #1 Worldwide  ·  30G 57S 2B  ·  90 Public Records", fill=(224, 223, 218, 255), font=get_font(19, False))
+    draw.text((84, 492), "QArena #1 Worldwide  ·  32G 56S 2B  ·  92 Public Records", fill=(224, 223, 218, 255), font=get_font(19, False))
     card.convert("RGB").save(os.path.join(OUT_DIR, "og-card.png"), optimize=True)
 
 
